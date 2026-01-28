@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #6C63FF;
+  --dark: #2D3436;
+  --bg: #F0F2F5;
+  --glass: rgba(255, 255, 255, 0.95);
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--dark);
+}
+
+.container {
+  max-width: 1800px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+/* --- HEADER --- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  background: white;
+  padding: 20px 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* NUEVO ESTILO PARA LA SUPER BALL */
+.logo-img {
+  width: 60px; /* Tamaño de la bola */
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); /* Sombra suave */
+  transition: transform 0.5s ease;
+}
+
+/* Efecto divertido: Gira al pasar el mouse por encima del título */
+.logo-area:hover .logo-img {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.dashboard-header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -1px; }
+.dashboard-header p { color: #888; font-weight: 500; }
+
+/* --- KPI GRID --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.kpi-card {
+  background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow);
+  text-align: center; transition: transform 0.3s ease;
+}
+.kpi-card:hover { transform: translateY(-5px); }
+.kpi-card h3 { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 5px; }
+.kpi-number { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin: 5px 0; }
+
+/* --- MAIN LAYOUT --- */
+.main-content {
+  display: grid;
+  gap: 30px;
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    /* Mantenemos la division 40% - 60% */
+    grid-template-columns: 4fr 6fr;
+    align-items: start;
+  }
+
+  .chart-section {
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* --- SECCIÓN CHART CON BOTONES --- */
+.chart-section {
+  background: white; padding: 30px; border-radius: 30px; box-shadow: var(--shadow); min-height: 500px;
+}
+
+.chart-header { margin-bottom: 20px; }
+.chart-header h2 { font-size: 1.5rem; margin-bottom: 15px; }
+
+/* ESTILOS DE LOS BOTONES DE FILTRO */
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-controls button {
+    border: none;
+    background: #f0f0f0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: #666;
+}
+
+.filter-controls button:hover { background: #e0e0e0; }
+
+/* Botones activos con sus colores */
+.filter-controls button.active { color: white; background: #333; }
+.filter-controls button.active.hp { background: #FF6384; box-shadow: 0 4px 10px rgba(255, 99, 132, 0.4); }
+.filter-controls button.active.atk { background: #36A2EB; box-shadow: 0 4px 10px rgba(54, 162, 235, 0.4); }
+.filter-controls button.active.def { background: #FFCE56; box-shadow: 0 4px 10px rgba(255, 206, 86, 0.4); }
+.filter-controls button.active.spd { background: #4BC0C0; box-shadow: 0 4px 10px rgba(75, 192, 192, 0.4); }
+
+.canvas-wrapper { flex-grow: 1; position: relative; }
+
+/* --- LISTA DE CARTAS (EL CAMBIO DE 2 COLUMNAS) --- */
+.cards-grid {
+  display: grid;
+  /* CAMBIO: Forzamos 2 columnas exactas */
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.poke-card {
+  background: white; border-radius: 20px; padding: 20px;
+  position: relative; transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer;
+  /* Flex para layout horizontal dentro de la carta si es muy ancha, o vertical */
+  display: flex;
+  flex-direction: column;
+}
+
+.poke-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.1); z-index: 10; }
+
+.card-id { position: absolute; top: 15px; right: 20px; font-weight: 800; opacity: 0.1; font-size: 1.5rem; }
+
+.img-container { display: flex; justify-content: center; margin: -10px 0 15px 0; }
+.poke-card img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2)); }
+
+.card-info h3 { text-align: center; text-transform: capitalize; margin-bottom: 10px; font-size: 1.2rem; }
+.types { display: flex; gap: 5px; justify-content: center; margin-bottom: 15px; }
+.type-pill { background: rgba(255,255,255,0.8); padding: 4px 12px; border-radius: 15px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+
+/* MINI STATS */
+.mini-stats { background: rgba(255,255,255,0.6); padding: 10px; border-radius: 12px; }
+.stat-row { display: flex; align-items: center; margin-bottom: 5px; font-size: 0.65rem; font-weight: 700; }
+.stat-row span { width: 30px; text-align: right; margin-right: 8px; color: #555; }
+.stat-bar { flex-grow: 1; height: 6px; background: rgba(0,0,0,0.05); border-radius: 3px; overflow: hidden; }
+.stat-bar div { height: 100%; border-radius: 3px; }
+
+/* Loading */
+.loading-container { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); }
+.pokeball-spinner { width: 60px; height: 60px; border: 6px solid var(--primary); border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* RESPONSIVE MOVIL */
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .dashboard-header { flex-direction: column; gap: 10px; }
+  .main-content { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: 1fr; } /* En movil 1 columna */
+  .chart-section { position: relative; height: auto; }
+}
